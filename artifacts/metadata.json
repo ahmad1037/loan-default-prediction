@@ -1,0 +1,13 @@
+{
+    "target": "Current_loan_status",
+    "train_size": 0.7,
+    "validation_size": 0.15,
+    "test_size": 0.15,
+    "engineered_features": [
+        "loan_income_ratio",
+        "estimated_interest",
+        "age_group",
+        "income_group",
+        "credit_experience"
+    ]
+}

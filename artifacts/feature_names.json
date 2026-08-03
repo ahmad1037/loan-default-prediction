@@ -1,0 +1,21 @@
+{
+    "numerical": [
+        "home_ownership",
+        "loan_intent",
+        "loan_grade",
+        "historical_default",
+        "Age_Group",
+        "Income_Group"
+    ],
+    "categorical": [
+        "customer_age",
+        "customer_income",
+        "employment_duration",
+        "loan_amnt",
+        "loan_int_rate",
+        "term_years",
+        "cred_hist_length",
+        "Loan_Income_Ratio",
+        "Credit_Experience"
+    ]
+}
