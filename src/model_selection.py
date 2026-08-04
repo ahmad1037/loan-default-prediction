@@ -23,5 +23,7 @@ def select_best_model( trained_models, results ):
     )
 
     print(f"Best Model: {best_name}")
+    print(best_model)
+    print(best_model.get_params())
 
     return best_model

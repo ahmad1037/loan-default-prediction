@@ -6,6 +6,47 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 
+def get_feature_names(preprocessor: ColumnTransformer):
+    """
+    Return feature names after preprocessing.
+
+    Parameters
+    ----------
+    preprocessor : ColumnTransformer
+        A fitted ColumnTransformer.
+
+    Returns
+    -------
+    list
+        List of transformed feature names.
+    """
+    feature_names = []
+
+    for name, transformer, columns in preprocessor.transformers_:
+        if transformer == "drop":
+            continue
+
+        if transformer == "passthrough":
+            feature_names.extend(columns)
+            continue
+
+        # Handle Pipelines
+        if hasattr(transformer, "named_steps"):
+            transformer = list(transformer.named_steps.values())[-1]
+
+        # Transformers that implement get_feature_names_out()
+        if hasattr(transformer, "get_feature_names_out"):
+            try:
+                names = transformer.get_feature_names_out(columns)
+            except TypeError:
+                names = transformer.get_feature_names_out()
+            feature_names.extend(names)
+
+        else:
+            feature_names.extend(columns)
+
+    return list(feature_names)
+
 def remove_identifiers(df):
     """
     Remove identifier columns from the DataFrame.
