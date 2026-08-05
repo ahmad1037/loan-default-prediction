@@ -25,7 +25,6 @@ def predict(data):
     )[0][1]
 
     prediction = int(probability >= 0.50)
-    prediction = int(prediction)
     probability = float(probability)
     return {
 
